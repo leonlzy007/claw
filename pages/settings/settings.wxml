@@ -1,0 +1,83 @@
+<!--pages/settings/settings.wxml-->
+<view class="container">
+  <!-- 提醒设置 -->
+  <view class="setting-section">
+    <view class="section-title">训练提醒</view>
+    <view class="setting-item">
+      <text class="setting-label">开启提醒</text>
+      <switch checked="{{reminderEnabled}}" bindchange="toggleReminder" color="#4CAF50" />
+    </view>
+    <view class="setting-item" wx:if="{{reminderEnabled}}">
+      <text class="setting-label">提醒时间</text>
+      <picker mode="time" value="{{reminderTime}}" bindchange="changeReminderTime">
+        <view class="picker-value">{{reminderTime}}</view>
+      </picker>
+    </view>
+  </view>
+
+  <!-- 训练设置 -->
+  <view class="setting-section">
+    <view class="section-title">训练设置</view>
+    <view class="setting-item">
+      <text class="setting-label">默认训练时长</text>
+      <picker range="{{durationOptions}}" value="{{durationIndex}}" bindchange="changeDuration">
+        <view class="picker-value">{{durationOptions[durationIndex]}}分钟</view>
+      </picker>
+    </view>
+    <view class="setting-item">
+      <text class="setting-label">默认收缩时间</text>
+      <picker range="{{holdTimeOptions}}" value="{{holdTimeIndex}}" bindchange="changeHoldTime">
+        <view class="picker-value">{{holdTimeOptions[holdTimeIndex]}}秒</view>
+      </picker>
+    </view>
+    <view class="setting-item">
+      <text class="setting-label">默认休息时间</text>
+      <picker range="{{restTimeOptions}}" value="{{restTimeIndex}}" bindchange="changeRestTime">
+        <view class="picker-value">{{restTimeOptions[restTimeIndex]}}秒</view>
+      </picker>
+    </view>
+  </view>
+
+  <!-- 音效设置 -->
+  <view class="setting-section">
+    <view class="section-title">音效设置</view>
+    <view class="setting-item">
+      <text class="setting-label">开启音效</text>
+      <switch checked="{{soundEnabled}}" bindchange="toggleSound" color="#4CAF50" />
+    </view>
+    <view class="setting-item">
+      <text class="setting-label">震动反馈</text>
+      <switch checked="{{vibrateEnabled}}" bindchange="toggleVibrate" color="#4CAF50" />
+    </view>
+  </view>
+
+  <!-- 数据管理 -->
+  <view class="setting-section">
+    <view class="section-title">数据管理</view>
+    <view class="setting-item" bindtap="exportData">
+      <text class="setting-label">导出数据</text>
+      <text class="setting-arrow">›</text>
+    </view>
+    <view class="setting-item" bindtap="clearData">
+      <text class="setting-label" style="color: #ff4d4f;">清空数据</text>
+      <text class="setting-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 其他 -->
+  <view class="setting-section">
+    <view class="section-title">其他</view>
+    <view class="setting-item" bindtap="checkUpdate">
+      <text class="setting-label">检查更新</text>
+      <text class="setting-value">v1.0.0</text>
+    </view>
+    <view class="setting-item" bindtap="showPrivacy">
+      <text class="setting-label">隐私政策</text>
+      <text class="setting-arrow">›</text>
+    </view>
+    <view class="setting-item" bindtap="showAgreement">
+      <text class="setting-label">用户协议</text>
+      <text class="setting-arrow">›</text>
+    </view>
+  </view>
+</view>

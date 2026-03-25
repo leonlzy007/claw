@@ -1,0 +1,100 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- 头部问候 -->
+  <view class="header">
+    <view class="welcome-text">
+      <text class="title">PC肌训练助手</text>
+      <text class="subtitle">坚持训练，增强健康</text>
+    </view>
+  </view>
+
+  <!-- 新手引导提示 -->
+  <view class="beginner-tip" wx:if="{{recommendTip}}">
+    <text class="tip-icon">{{recommendTip.icon}}</text>
+    <view class="tip-content">
+      <text class="tip-title">{{recommendTip.title}}</text>
+      <text class="tip-desc">{{recommendTip.desc}}</text>
+    </view>
+  </view>
+
+  <!-- 今日训练状态 -->
+  <view class="today-status card">
+    <view class="status-header">
+      <text class="status-title">今日训练</text>
+      <text class="status-date">{{todayDate}}</text>
+    </view>
+    <view class="status-content">
+      <view class="status-item">
+        <text class="status-value">{{todayDuration}}</text>
+        <text class="status-label">分钟</text>
+      </view>
+      <view class="status-divider"></view>
+      <view class="status-item">
+        <text class="status-value">{{todayTimes}}</text>
+        <text class="status-label">组</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 快速开始 -->
+  <view class="quick-start card">
+    <view class="section-title">选择训练</view>
+    <view class="training-list">
+      <view class="training-item {{item.id === recommendId ? 'recommended' : ''}}" wx:for="{{trainings}}" wx:key="id" bindtap="startTraining" data-id="{{item.id}}">
+        <view class="recommended-badge" wx:if="{{item.id === recommendId}}">推荐</view>
+        <view class="training-icon">
+          <image src="{{item.icon}}" mode="aspectFit"></image>
+        </view>
+        <view class="training-info">
+          <text class="training-name">{{item.name}}</text>
+          <view class="training-meta">
+            <text class="training-duration">{{item.duration}}分钟</text>
+            <text class="training-level">{{item.level}}</text>
+            <view class="intensity-indicator">
+              <text class="intensity-label">强度</text>
+              <view class="intensity-dots">
+                <view class="intensity-dot {{item.intensity >= 1 ? 'active' : ''}}"></view>
+                <view class="intensity-dot {{item.intensity >= 2 ? 'active' : ''}}"></view>
+                <view class="intensity-dot {{item.intensity >= 3 ? 'active' : ''}}"></view>
+                <view class="intensity-dot {{item.intensity >= 4 ? 'active' : ''}}"></view>
+              </view>
+            </view>
+          </view>
+          <text class="training-plan">{{item.plan}}</text>
+        </view>
+        <view class="training-arrow">
+          <text class="arrow">›</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 训练指南 -->
+  <view class="guide card">
+    <view class="section-title">训练指南</view>
+    <view class="guide-item" wx:for="{{guides}}" wx:key="id" bindtap="openGuide" data-id="{{item.id}}">
+      <text class="guide-title">{{item.title}}</text>
+      <text class="guide-desc">{{item.desc}}</text>
+      <text class="guide-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 数据统计 -->
+  <view class="stats card">
+    <view class="section-title">训练统计</view>
+    <view class="stats-content">
+      <view class="stat-item">
+        <text class="stat-value">{{totalDays}}</text>
+        <text class="stat-label">坚持天数</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{totalDuration}}</text>
+        <text class="stat-label">总时长(分)</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{totalTimes}}</text>
+        <text class="stat-label">总组数</text>
+      </view>
+    </view>
+  </view>
+</view>

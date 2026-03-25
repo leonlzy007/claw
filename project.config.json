@@ -1,0 +1,35 @@
+{
+  "appid": "wx2408edfa20b7b608",
+  "compileType": "miniprogram",
+  "libVersion": "3.15.0",
+  "setting": {
+    "es6": true,
+    "postcss": true,
+    "minified": true,
+    "uglifyFileName": true,
+    "uploadWithSourceMap": false,
+    "enhance": true,
+    "packNpmManually": false,
+    "packNpmRelationList": [],
+    "minifyWXSS": true,
+    "minifyWXML": true,
+    "disableUseStrict": true,
+    "useCompilerPlugins": false,
+    "lazyCodeLoading": "inComponents",
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    }
+  },
+  "packOptions": {
+    "ignore": [
+      { "type": "folder", "value": "Open-AutoGLM" },
+      { "type": "folder", "value": "minitest" },
+      { "type": "suffix", "value": ".bat" },
+      { "type": "suffix", "value": ".py" },
+      { "type": "suffix", "value": ".md" }
+    ],
+    "include": []
+  }
+}

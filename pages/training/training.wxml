@@ -1,0 +1,94 @@
+<!--pages/training/training.wxml-->
+<view class="container">
+  <!-- 训练状态 - 带圆形进度条 -->
+  <view class="training-status">
+    <view class="progress-circle">
+      <canvas type="2d" id="progressCanvas" class="progress-canvas"></canvas>
+      <view class="progress-inner">
+        <text class="status-text">{{statusText}}</text>
+        <text class="status-time">
+          <block wx:if="{{showBreathingGuide && (status === 'holding' || status === 'resting')}}">
+            {{breathingText}} {{breathingCount}}
+          </block>
+          <block wx:else>
+            {{currentTime}}
+          </block>
+        </text>
+        <text class="progress-text">{{progressPercent}}%</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 训练完成详情 -->
+  <view class="completion-summary" wx:if="{{status === 'completed'}}">
+    <view class="completion-icon">🎉</view>
+    <text class="completion-title">训练完成！</text>
+    <view class="completion-stats">
+      <view class="completion-stat">
+        <text class="completion-stat-value">{{totalCycles}}</text>
+        <text class="completion-stat-label">组</text>
+      </view>
+      <view class="completion-stat">
+        <text class="completion-stat-value">{{totalMinutes || totalDuration}}</text>
+        <text class="completion-stat-label">分钟</text>
+      </view>
+      <view class="completion-stat">
+        <text class="completion-stat-value">{{holdTime}}s/{{restTime}}s</text>
+        <text class="completion-stat-label">收缩/休息</text>
+      </view>
+    </view>
+    <view class="completion-detail">
+      <text class="completion-detail-label">训练类型</text>
+      <text class="completion-detail-value">{{trainingName}}</text>
+    </view>
+    <view class="completion-detail">
+      <text class="completion-detail-label">强度等级</text>
+      <text class="completion-detail-value">{{intensityText}}</text>
+    </view>
+  </view>
+
+  <!-- 简化后的训练信息 -->
+  <view class="training-info-simple">
+    <view class="info-row-simple" wx:if="{{status !== 'completed'}}">
+      <text class="info-label-simple">{{trainingName}}</text>
+      <text class="info-value-simple">{{currentCycle}}/{{totalCycles}} 组</text>
+    </view>
+    <view class="info-row-simple">
+      <text class="info-label-simple">强度</text>
+      <text class="info-value-simple intensity-{{intensity}}">{{intensityText}}</text>
+    </view>
+  </view>
+
+  <!-- 简化的训练提示 -->
+  <view class="training-tip-simple" wx:if="{{status !== 'completed'}}">
+    <text class="tip-content-simple">{{tipContent}}</text>
+  </view>
+
+  <!-- 简化控制按钮 -->
+  <view class="controls-simple">
+    <block wx:if="{{status === 'ready'}}">
+      <button class="btn-simple btn-primary" bindtap="startTraining">开始训练</button>
+      <button class="btn-simple btn-secondary" bindtap="goBack">返回</button>
+    </block>
+
+    <block wx:elif="{{status === 'holding'}}">
+      <button class="btn-simple btn-primary" bindtap="skipCurrent">跳过</button>
+      <button class="btn-simple btn-secondary" bindtap="pauseTraining">暂停</button>
+    </block>
+
+    <block wx:elif="{{status === 'resting'}}">
+      <button class="btn-simple btn-primary" bindtap="skipRest">跳过休息</button>
+      <button class="btn-simple btn-secondary" bindtap="pauseTraining">暂停</button>
+    </block>
+
+    <block wx:elif="{{status === 'paused'}}">
+      <button class="btn-simple btn-primary" bindtap="resumeTraining">继续</button>
+      <button class="btn-simple btn-secondary" bindtap="stopTraining">结束</button>
+    </block>
+
+    <block wx:elif="{{status === 'completed'}}">
+      <button class="btn-simple btn-primary" bindtap="retrain">再次训练</button>
+      <button class="btn-simple btn-secondary" bindtap="goBack">返回首页</button>
+    </block>
+  </view>
+</view>

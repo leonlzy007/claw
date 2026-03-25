@@ -1,0 +1,134 @@
+<!--
+此文件为开发者工具生成，生成时间: 2026/3/15上午10:06:00
+使用方法：
+在 C:\Users\Administrator\CodeBuddy\Claw\pages\mine\mine.wxml 引入模板
+
+```
+<import src="mine.skeleton.wxml"/>
+<template is="skeleton" wx:if="{{loading}}" />
+```
+
+在 C:\Users\Administrator\CodeBuddy\Claw\pages\mine\mine.wxss 中引入样式
+```
+@import "./mine.skeleton.wxss";
+```
+
+更多详细信息可以参考文档：https://developers.weixin.qq.com/miniprogram/dev/devtools/skeleton.html
+-->
+<template name="skeleton">
+  <view class="sk-container">
+    <view class="container sk-image">
+      <view class="user-header sk-image">
+        <view class="avatar">
+          <open-data type="userAvatarUrl"></open-data>
+        </view>
+        <view class="user-info">
+          <text class="nickname"></text>
+          <view class="user-stats">
+            <text class="user-level sk-transparent sk-text-18-7500-121 sk-text">Lv.1</text>
+            <text class="user-points sk-transparent sk-text-18-7500-103 sk-text">积分: 10</text>
+            <text class="user-achievements sk-transparent sk-text-18-7500-751 sk-text">成就: 1/8</text>
+          </view>
+        </view>
+      </view>
+      <view class="achievements card">
+        <view class="achievement-header">
+          <text class="section-title sk-transparent sk-text-18-7500-695 sk-text sk-pseudo sk-pseudo-circle">训练成就</text>
+          <text class="achievement-summary sk-transparent sk-text-18-7500-33 sk-text">已解锁 1/8</text>
+        </view>
+        <view class="achievement-list">
+          <view class="achievement-item unlocked">
+            <view class="achievement-icon sk-transparent sk-text-18-7500-645 sk-text" style="background-color: #4CAF50">🌱</view>
+            <view class="achievement-info">
+              <text class="achievement-name sk-transparent sk-text-18-7500-39 sk-text">初出茅庐</text>
+              <text class="achievement-desc sk-transparent sk-text-18-7500-723 sk-text">完成第一次训练</text>
+              <view class="achievement-progress">
+                <view class="progress-bar">
+                  <view class="progress-fill sk-image" style="width: 100%"></view>
+                </view>
+                <text class="progress-text sk-transparent sk-text-18-7500-107 sk-text" style="background-position-x: 100%;">100%</text>
+              </view>
+            </view>
+            <view class="achievement-status">
+              <text class="status-unlocked"><text class="points sk-transparent sk-text-18-7500-211 sk-text">+10</text></text>
+            </view>
+          </view>
+          <view class="achievement-item">
+            <view class="achievement-icon sk-transparent sk-text-18-7500-57 sk-text" style="background-color: #FF9800">🔥</view>
+            <view class="achievement-info">
+              <text class="achievement-name sk-transparent sk-text-18-7500-210 sk-text">坚持不懈</text>
+              <text class="achievement-desc sk-transparent sk-text-18-7500-575 sk-text">连续训练7天</text>
+              <view class="achievement-progress">
+                <view class="progress-bar">
+                  <view class="progress-fill sk-image" style="width: 14%"></view>
+                </view>
+                <text class="progress-text sk-transparent sk-text-18-7500-448 sk-text" style="background-position-x: 100%;">14%</text>
+              </view>
+            </view>
+            <view class="achievement-status">
+              <text class="status-locked"><text class="points sk-transparent sk-text-18-7500-495 sk-text">30积分</text></text>
+            </view>
+          </view>
+          <view class="achievement-item">
+            <view class="achievement-icon sk-transparent sk-text-18-7500-535 sk-text" style="background-color: #2196F3">💪</view>
+            <view class="achievement-info">
+              <text class="achievement-name sk-transparent sk-text-18-7500-248 sk-text">训练达人</text>
+              <text class="achievement-desc sk-transparent sk-text-18-7500-260 sk-text">累计训练30天</text>
+              <view class="achievement-progress">
+                <view class="progress-bar">
+                  <view class="progress-fill sk-image" style="width: 3%"></view>
+                </view>
+                <text class="progress-text sk-transparent sk-text-18-7500-411 sk-text" style="background-position-x: 100%;">3%</text>
+              </view>
+            </view>
+            <view class="achievement-status">
+              <text class="status-locked"><text class="points sk-transparent sk-text-18-7500-755 sk-text">50积分</text></text>
+            </view>
+          </view>
+          <view class="achievement-item">
+            <view class="achievement-icon sk-transparent sk-text-18-7500-632 sk-text" style="background-color: #9C27B0">🏆</view>
+            <view class="achievement-info">
+              <text class="achievement-name sk-transparent sk-text-18-7500-420 sk-text">持之以恒</text>
+              <text class="achievement-desc sk-transparent sk-text-18-7500-599 sk-text">累计训练100次</text>
+              <view class="achievement-progress">
+                <view class="progress-bar">
+                  <view class="progress-fill sk-image" style="width: 9%"></view>
+                </view>
+                <text class="progress-text sk-transparent sk-text-18-7500-273 sk-text" style="background-position-x: 100%;">9%</text>
+              </view>
+            </view>
+            <view class="achievement-status">
+              <text class="status-locked"><text class="points sk-transparent sk-text-18-7500-725 sk-text">100积分</text></text>
+            </view>
+          </view>
+          <view class="achievement-item">
+            <view class="achievement-icon sk-transparent sk-text-18-7500-243 sk-text" style="background-color: #FF5722">⚡</view>
+            <view class="achievement-info">
+              <text class="achievement-name sk-transparent sk-text-18-7500-315 sk-text">力量觉醒</text>
+              <text class="achievement-desc sk-transparent sk-text-18-7500-189 sk-text">完成所有训练级别</text>
+              <view class="achievement-progress">
+                <view class="progress-bar">
+                  <view class="progress-fill sk-image" style="width: 20%"></view>
+                </view>
+                <text class="progress-text sk-transparent sk-text-18-7500-675 sk-text" style="background-position-x: 100%;">20%</text>
+              </view>
+            </view>
+            <view class="achievement-status">
+              <text class="status-locked"><text class="points sk-transparent sk-text-18-7500-264 sk-text">150积分</text></text>
+            </view>
+          </view>
+          <view class="achievement-item">
+            <view class="achievement-icon sk-transparent sk-text-18-7500-762 sk-text" style="background-color: #FFC107">👑</view>
+            <view class="achievement-info">
+              <text class="achievement-name sk-transparent sk-text-18-7500-860 sk-text">健康大使</text>
+              <text class="achievement-desc sk-transparent sk-text-18-7500-623 sk-text">连续训练30天</text>
+            </view>
+            <view class="achievement-status">
+              <text class="status-locked"><text class="points sk-transparent sk-text-18-7500-422 sk-text">200积分</text></text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</template>

@@ -1,0 +1,79 @@
+<!--pages/mine/mine.wxml-->
+<view class="container">
+  <!-- 用户信息 -->
+  <view class="user-header">
+    <view class="avatar">
+      <open-data type="userAvatarUrl" default-src="/images/default-avatar.png"></open-data>
+    </view>
+    <view class="user-info">
+      <text class="nickname">
+        <open-data type="userNickName" default-text="微信用户"></open-data>
+      </text>
+      <view class="user-stats">
+        <text class="user-level">Lv.{{userLevel}}</text>
+        <text class="user-points">{{totalPoints}}分</text>
+        <text class="user-achievements">{{unlockedCount}}成就</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 训练成就 -->
+  <view class="achievements card">
+    <view class="achievement-header">
+      <text class="section-title">训练成就</text>
+      <text class="achievement-summary">已解锁 {{unlockedCount}}/{{achievements.length}}</text>
+    </view>
+    <view class="achievement-list">
+      <view class="achievement-item {{item.unlocked ? 'unlocked' : ''}}" wx:for="{{achievements}}" wx:key="id">
+        <view class="achievement-icon" style="background-color: {{item.badgeColor}}">{{item.icon}}</view>
+        <view class="achievement-info">
+          <text class="achievement-name">{{item.name}}</text>
+          <text class="achievement-desc">{{item.desc}}</text>
+          <view class="achievement-progress">
+            <view class="progress-bar">
+              <view class="progress-fill" style="width: {{item.progress}}%"></view>
+            </view>
+            <text class="progress-text">{{item.progress}}%</text>
+          </view>
+        </view>
+        <view class="achievement-status">
+          <text wx:if="{{item.unlocked}}" class="status-unlocked">
+            <text class="points">+{{item.points}}</text>
+          </text>
+          <text wx:else class="status-locked">
+            <text class="points">{{item.points}}分</text>
+          </text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能列表 -->
+  <view class="function-list card">
+    <view class="function-item" bindtap="showGuide">
+      <text class="function-icon">📖</text>
+      <text class="function-name">使用指南</text>
+      <text class="function-arrow">›</text>
+    </view>
+    <view class="function-item" bindtap="shareApp">
+      <text class="function-icon">📤</text>
+      <text class="function-name">分享给朋友</text>
+      <text class="function-arrow">›</text>
+    </view>
+    <view class="function-item" bindtap="contactUs">
+      <text class="function-icon">📧</text>
+      <text class="function-name">联系我们</text>
+      <text class="function-arrow">›</text>
+    </view>
+    <view class="function-item" bindtap="aboutUs">
+      <text class="function-icon">ℹ️</text>
+      <text class="function-name">关于我们</text>
+      <text class="function-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 版本信息 -->
+  <view class="version-info">
+    <text>PC肌训练 v1.0.0</text>
+  </view>
+</view>

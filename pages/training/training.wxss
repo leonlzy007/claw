@@ -1,0 +1,351 @@
+/* pages/training/training.wxss */
+.container {
+  min-height: 100vh;
+  padding: 40rpx 30rpx;
+  background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.container::before {
+  content: '';
+  position: absolute;
+  top: -100rpx;
+  right: -100rpx;
+  width: 300rpx;
+  height: 300rpx;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
+}
+
+.container::after {
+  content: '';
+  position: absolute;
+  bottom: -60rpx;
+  left: -80rpx;
+  width: 200rpx;
+  height: 200rpx;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 50%;
+}
+
+/* 训练状态 - 圆形进度条 */
+.training-status {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 50rpx;
+  position: relative;
+  z-index: 1;
+}
+
+.progress-circle {
+  width: 400rpx;
+  height: 400rpx;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.progress-canvas {
+  width: 400rpx;
+  height: 400rpx;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.progress-inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 2;
+}
+
+.status-text {
+  font-size: 36rpx;
+  color: #fff;
+  margin-bottom: 20rpx;
+  font-weight: 500;
+}
+
+.status-time {
+  font-size: 72rpx;
+  color: #fff;
+  font-weight: bold;
+}
+
+.progress-text {
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.9);
+  margin-top: 8rpx;
+}
+
+/* 简化训练信息 */
+.training-info-simple {
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.12);
+  border-radius: 16rpx;
+  padding: 24rpx 30rpx;
+  margin-bottom: 30rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+  position: relative;
+  z-index: 1;
+}
+
+.info-row-simple {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8rpx 0;
+}
+
+.info-label-simple {
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 500;
+}
+
+.info-value-simple {
+  font-size: 30rpx;
+  color: #fff;
+  font-weight: bold;
+}
+
+/* 简化训练提示 */
+.training-tip-simple {
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.15);
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 30rpx;
+  backdrop-filter: blur(10rpx);
+  position: relative;
+  z-index: 1;
+}
+
+.tip-content-simple {
+  display: block;
+  font-size: 28rpx;
+  color: #fff;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* 简化控制按钮 */
+.controls-simple {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+  position: relative;
+  z-index: 1;
+}
+
+.btn-simple {
+  width: 100%;
+  height: 88rpx;
+  border-radius: 44rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.btn-simple:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: #fff;
+  color: #ff6b35;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.15);
+}
+
+.btn-primary:active {
+  background: #f5f5f5;
+}
+
+.btn-secondary {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  border: 2rpx solid rgba(255, 255, 255, 0.4);
+}
+
+.btn-secondary:active {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+/* 训练完成详情 */
+.completion-summary {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20rpx;
+  padding: 36rpx;
+  margin-bottom: 30rpx;
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.1);
+}
+
+.completion-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #ff6b35;
+  text-align: center;
+  margin-bottom: 30rpx;
+}
+
+.completion-icon {
+  text-align: center;
+  font-size: 60rpx;
+  margin-bottom: 16rpx;
+}
+
+.completion-stats {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 24rpx;
+}
+
+.completion-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.completion-stat-value {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #ff6b35;
+}
+
+.completion-stat-label {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.completion-detail {
+  display: flex;
+  justify-content: space-between;
+  padding: 12rpx 0;
+  border-top: 1rpx solid #f0f0f0;
+  font-size: 26rpx;
+}
+
+.completion-detail-label {
+  color: #888;
+}
+
+.completion-detail-value {
+  color: #1a1a2e;
+  font-weight: 500;
+}
+
+/* 呼吸指导 */
+.breathing-guide {
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.95);
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.breathing-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #1a1a2e;
+  margin-bottom: 20rpx;
+  text-align: center;
+}
+
+.breathing-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.breathing-text {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #ff6b35;
+  text-align: center;
+}
+
+.breathing-circle {
+  width: 180rpx;
+  height: 180rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 1s ease;
+  box-shadow: 0 8rpx 24rpx rgba(255, 107, 53, 0.2);
+}
+
+.breathing-circle.inhale {
+  background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+  transform: scale(1.1);
+}
+
+.breathing-circle.exhale {
+  background: linear-gradient(135deg, #f7931e 0%, #ff6b35 100%);
+  transform: scale(0.9);
+}
+
+.breathing-count {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #fff;
+  text-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.2);
+}
+
+.breathing-tip {
+  display: block;
+  font-size: 24rpx;
+  color: #888;
+  text-align: center;
+  font-style: italic;
+}
+
+/* 强度级别样式 */
+.intensity-1 {
+  color: #52c41a !important;
+}
+
+.intensity-2 {
+  color: #1890ff !important;
+}
+
+.intensity-3 {
+  color: #ff6b35 !important;
+}
+
+.intensity-4 {
+  color: #ff4d4f !important;
+}
+
+.intensity-5 {
+  color: #9C27B0 !important;
+}
